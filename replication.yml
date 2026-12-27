@@ -2,9 +2,7 @@ paper:
   study_handle: rep-template
   title: "Minimal folder-backed template study"
   year: "2026a"
-  authors: ReplicateEverything Team
-  # Original materials URL (deposit, analysis repo, archive, …). For this
-  # template there is no external deposit — same as study_url.
+  author: "{ReplicateEverything Team}"
   source_repository: https://github.com/replicate-anything/rep-template
   abstract: >
     Unpublished template study for replicateEverything. Demonstrates a minimal
@@ -29,9 +27,16 @@ repo: replicate-anything/rep-template
 languages:
   - r
 
+# Optional exhibit sidebar sections (Shiny). Omit for legacy Figures/Tables
+# headings by type. When set, step family: must match a label here.
+# sidebar:
+#   - Figures
+#   - SI Tables
+
 steps:
   - id: tab_1                 # stable key: links code (make_tab_1 / format_tab_1), DAG, Run, tests
-    type: table              # table | figure | transform | format — Shiny sidebar grouping
+    type: table              # table | figure | transform | format
+    # family: Tables         # optional; defaults to Figures/Tables from type:
     label: Simple table   # short name in Display sidebar / DAG
     description: OLS of Y on X with robust SEs (estimatr::lm_robust)  # hover + Display title (label_full)
     # omit parents when root (do not write parents: [])
@@ -42,6 +47,7 @@ steps:
     format: format_tab_1     # format_* function name (or path to a format helper .R)
     outputs:                 # files this step writes under outputs/
       - outputs/tab_1.html
+    # truth/tab_1.csv is the default; set truth: only when the CSV lives elsewhere
     dependencies:            # step-level R pkgs (unioned with paper.dependencies for audit)
       - estimatr
       - knitr

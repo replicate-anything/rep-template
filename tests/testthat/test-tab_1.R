@@ -62,8 +62,14 @@ test_that("run_replication executes tab_1 and matches benchmarks", {
       fit <- replicateEverything::run_replication(HANDLE, WHAT)
       testthat::expect_s3_class(fit, "lm_robust")
 
-      source(file.path(ctx$study_root, "tests/substantive/tab_1.R"), local = TRUE)
-      substantive_check_tab_1(fit)
+      chk <- replicateEverything:::run_substantive_check(
+        fit,
+        doi = HANDLE,
+        what = WHAT,
+        study_root = ctx$study_root
+      )
+      testthat::expect_true(chk$checked)
+      testthat::expect_true(chk$ok, info = chk$message)
 
       html <- replicateEverything::run_replication(HANDLE, WHAT, format = TRUE)
       testthat::expect_true(is.character(html))

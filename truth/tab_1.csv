@@ -1,0 +1,6 @@
+claim_id,term,statistic,value_published,digits,tolerance,source
+t1_intercept_coef,(Intercept),coef,0.25,2,0.00001,Template Table 1
+t1_intercept_se,(Intercept),se,0.25,2,0.00001,Template Table 1
+t1_x_coef,X,coef,0.50,2,0.00001,Template Table 1
+t1_x_se,X,se,0.3535534,7,0.00001,Template Table 1
+t1_nobs,X,nobs,8,0,0,Template Table 1
