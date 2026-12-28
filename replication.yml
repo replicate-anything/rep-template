@@ -19,7 +19,7 @@ maintainer:
   email: macartan.humphreys@wzb.eu
 
 collections:
-  - IPI
+  - rE
 
 repo: replicate-anything/rep-template
 
